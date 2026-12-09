@@ -1,0 +1,76 @@
+### Get all products
+GET http://localhost:3000/products
+
+### Create a new product
+POST http://localhost:3000/products
+Content-Type: application/json
+
+{
+  "name": "Keyboard",
+  "price": 35,
+  "category": "Electronics"
+}
+
+### Delete product with ID 2
+DELETE http://localhost:3000/products/2
+
+### Delete a product that does not exist
+DELETE http://localhost:3000/products/99
+
+### Valid product
+POST http://localhost:3000/products
+Content-Type: application/json
+
+{
+  "name": "Mouse",
+  "price": 25,
+  "category": "Electronics"
+}
+
+### Missing name
+POST http://localhost:3000/products
+Content-Type: application/json
+
+{
+  "price": 25,
+  "category": "Electronics"
+}
+
+### Invalid price
+POST http://localhost:3000/products
+Content-Type: application/json
+
+{
+  "name": "Mouse",
+  "price": -10,
+  "category": "Electronics"
+}
+
+### Get product by ID
+GET http://localhost:3000/products/1
+
+### Create product
+POST http://localhost:3000/products
+Content-Type: application/json
+
+{
+  "name": "Mouse",
+  "price": 25,
+  "category": "Electronics"
+}
+
+### Delete product
+DELETE http://localhost:3000/products/2
+
+### Product not found
+GET http://localhost:3000/products/99
+
+### Invalid product
+POST http://localhost:3000/products
+Content-Type: application/json
+
+{
+  "name": "Mouse",
+  "price": -10,
+  "category": "Electronics"
+}
