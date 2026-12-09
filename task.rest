@@ -1,0 +1,94 @@
+### login as Jane (saves the token)
+# @name loginJane
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+  "email": "jane@example.com",
+  "password": "password123"
+}
+
+### login as John
+# @name loginJohn
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+  "email": "john@example.com",
+  "password": "password123"
+}
+
+### Jane creates a task
+POST http://localhost:3000/tasks
+Content-Type: application/json
+Authorization: Bearer {{loginJane.response.body.data.token}}
+
+{
+  "title": "Learn Prisma",
+  "description": "Finish the todo manager",
+  "priority": "HIGH"
+}
+
+### Jane lists her tasks
+GET http://localhost:3000/tasks
+Authorization: Bearer {{loginJane.response.body.data.token}}
+
+### Jane updates task 1
+PUT http://localhost:3000/tasks/1
+Content-Type: application/json
+Authorization: Bearer {{loginJane.response.body.data.token}}
+
+{
+  "completed": true
+}
+
+### John tries to read Jane's task (should be 404)
+GET http://localhost:3000/tasks/1
+Authorization: Bearer {{loginJohn.response.body.data.token}}
+
+### John tries to delete Jane's task (should be 404)
+DELETE http://localhost:3000/tasks/1
+Authorization: Bearer {{loginJohn.response.body.data.token}}
+
+### No token (should be 401)
+GET http://localhost:3000/tasks
+
+### Jane deletes her task (should be 204)
+DELETE http://localhost:3000/tasks/1
+Authorization: Bearer {{loginJane.response.body.data.token}}
+
+
+
+
+### missing title (400)
+POST http://localhost:3000/tasks
+Content-Type: application/json
+Authorization: Bearer {{loginJane.response.body.data.token}}
+
+{
+  "description": "no title here"
+}
+
+### invalid priority (400)
+POST http://localhost:3000/tasks
+Content-Type: application/json
+Authorization: Bearer {{loginJane.response.body.data.token}}
+
+{
+  "title": "Bad priority",
+  "priority": "URGENT"
+}
+
+### empty update (400)
+PUT http://localhost:3000/tasks/2
+Content-Type: application/json
+Authorization: Bearer {{loginJane.response.body.data.token}}
+
+{}
+
+### invalid id (400)
+GET http://localhost:3000/tasks/abc
+Authorization: Bearer {{loginJane.response.body.data.token}}
+
+### unknown route (404)
+GET http://localhost:3000/nothing-here

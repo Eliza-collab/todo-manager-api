@@ -1,0 +1,37 @@
+### register
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+  "name": "Jane Doe",
+  "email": "jane@example.com",
+  "password": "password123"
+}
+
+### register a second user
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "email": "john@example.com",
+  "password": "password123"
+}
+
+### login
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+  "email": "jane@example.com",
+  "password": "password123"
+}
+
+### login with wrong password (should fail)
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+  "email": "jane@example.com",
+  "password": "wrongpassword"
+}
